@@ -1,0 +1,29 @@
+{
+  "name": "software-testing-assignment",
+  "version": "1.0.0",
+  "description": "Unit tests for AT00BY10 library",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --coverage",
+    "test:ci": "node --experimental-vm-modules node_modules/.bin/jest --coverage --coverageReporters=lcov text"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "coveralls": "^3.1.1"
+  },
+  "jest": {
+    "transform": {},
+    "testEnvironment": "node",
+    "coveragePathIgnorePatterns": [
+      "/node_modules/",
+      "/src/.internal/"
+    ],
+    "collectCoverageFrom": [
+      "src/*.js"
+    ]
+  }
+}
