@@ -35,3 +35,4 @@ All 42 public `src/*.js` files are tested. The `.internal/` directory is exclude
 - Coverage is reported to Coveralls
 - No tokens or secrets are stored in the repository (`GITHUB_TOKEN` is used automatically)
 
+
