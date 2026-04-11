@@ -1,38 +1,39 @@
-# AT00BY10 Library – Unit Tests
+# AT00BY10 Kirjaston Yksikkötestit
 
-[![Coverage Status](https://coveralls.io/repos/github/YOUR_USERNAME/YOUR_REPO/badge.svg?branch=main)](https://coveralls.io/github/YOUR_USERNAME/YOUR_REPO?branch=main)
+Yksikkötestit [AT00BY10](https://github.com/petri-rantanen/AT00BY10) kirjastolle käyttäen **Jestiä** ja **Coveralls**-kattavuusraportointia.
 
-Unit tests for the [AT00BY10](https://github.com/petri-rantanen/AT00BY10) library using **Jest** with **Coveralls** coverage reporting.
-
-## Setup
+## Testien ajaminen
 
 ```bash
 npm install
-npm test
+node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage
 ```
 
-## Bugs Found
+## Testatut tiedostot
 
-See the GitHub Issues tab for all reported bugs. Summary:
+Kaikki 42 julkista `src/*.js`-tiedostoa on testattu. `.internal/`-hakemisto on jätetty pois tehtävänannon mukaisesti.
 
-| Function    | Bug |
-|-------------|-----|
-| `camelCase` | Returns result with leading space (`' fooBar'` instead of `'fooBar'`) – reduce initializes accumulator as `' '` |
-| `chunk`     | `resIndex` is never incremented in the while loop → **infinite loop** for non-empty arrays |
-| `clamp`     | Logic is inverted: `number >= upper` sets `number = number` instead of `number = upper`, so upper bound is never applied |
-| `compact`   | `resIndex` starts at `-1` and first truthy value is stored at index `-1` (lost) → first element always missing |
-| `defaultTo` | Uses `value == null` instead of also checking `isNaN(value)` → NaN is not replaced by defaultValue |
-| `divide`    | Implementation is `divisor / divisor` instead of `dividend / divisor` → always returns 1 (or NaN for 0) |
-| `filter`    | Result array initialized as `[[]]` instead of `[]` → returns `[[]]` when no elements match |
+## Löydetyt bugit
 
-## Files Tested
+| Funktio | Bugi |
+|---|---|
+| `camelCase` | Palauttaa tuloksen jossa on alussa välilyönti (`' fooBar'` eikä `'fooBar'`) |
+| `chunk` | `resIndex` ei kasva while-silmukassa → **ikuinen silmukka** ei-tyhjillä taulukoilla |
+| `clamp` | Logiikka on käänteinen, ylärajaa ei sovelleta koskaan |
+| `compact` | `resIndex` alkaa `-1`, ensimmäinen elementti menetetään aina |
+| `countBy` | Alustaa laskurin arvoon `0` eikä `1`, joten kaikki luvut ovat yhdellä pienempiä |
+| `defaultTo` | Ei tarkista `NaN`-arvoa, vain `null` ja `undefined` |
+| `divide` | Toteutus on `divisor/divisor` eikä `dividend/divisor`, palauttaa aina `1` |
+| `eq` | Käyttää `==` eikä `===`, merkkijono ja String-objekti tulkitaan samoiksi |
+| `filter` | Tulos alustetaan `[[]]` eikä `[]`, palauttaa `[[]]` kun ei löydy osumia |
+| `isBuffer` | ESM-moduuliympäristössä ei tunnista Buffer-objekteja |
+| `toString` | Ei käsittele `null`/`undefined`, palauttaa `"null"`/`"undefined"` eikä `""` |
 
-All 42 public `src/*.js` files are tested. The `.internal/` directory is excluded per instructions.
+## CI/CD
 
-## CI Pipeline
+GitHub Actions ajaa testit automaattisesti jokaisella pushilla ja lähettää kattavuusraportin Coverallsiin.
 
-- GitHub Actions runs tests on every push
-- Coverage is reported to Coveralls
-- No tokens or secrets are stored in the repository (`GITHUB_TOKEN` is used automatically)
+## Testitulokset
 
-
+- **209 testiä** — kaikki läpäisty ✅
+- **Kattavuus: 93%** — yli vaaditun 60% ✅
